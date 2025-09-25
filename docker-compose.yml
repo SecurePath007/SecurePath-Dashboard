@@ -1,20 +1,89 @@
-version: "3.9"
+version: '3.8'
 
 services:
-  backend:
-    build: ./backend
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: securepath-postgres
+    environment:
+      POSTGRES_DB: securepath_dashboard
+      POSTGRES_USER: securepath
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - securepath-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U securepath -d securepath_dashboard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching and real-time features
+  redis:
+    image: redis:7-alpine
+    container_name: securepath-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - securepath-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Flask Backend
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: securepath-server
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=postgresql://securepath:password@postgres:5432/securepath_dashboard
+      - REDIS_URL=redis://redis:6379/0
     ports:
       - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     volumes:
-      - ./backend:/app
-    restart: always   # <-- auto-restart backend
+      - ./server:/app
+    networks:
+      - securepath-network
+    restart: unless-stopped
 
-  frontend:
-    build: ./frontend
+  # React Frontend
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: securepath-client
+    environment:
+      - VITE_API_BASE_URL=http://localhost:5000
     ports:
       - "3000:3000"
+    depends_on:
+      - server
     volumes:
-      - ./frontend:/app
-    stdin_open: true
-    tty: true
-    restart: always   # <-- auto-restart frontend
+      - ./client:/app
+      - /app/node_modules
+    networks:
+      - securepath-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  securepath-network:
+    driver: bridge

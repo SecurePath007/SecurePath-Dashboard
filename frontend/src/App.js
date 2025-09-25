@@ -1,58 +1,71 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import DashboardMetrics from "./DashboardMetrics";
 import FleetMap from "./FleetMap";
-import "bootstrap/dist/css/bootstrap.min.css";
+import GeoFenceMap from "./GeoFenceMap";
+import HeatMap from "./HeatMap";
+import Charts from "./Charts";
+import VehicleChart from "./VehicleChart";
+import AlertsPanel from "./AlertsPanel";
+import ThresholdAlerts from "./ThresholdAlerts";
+import VehicleAlertReport from "./VehicleAlertReport";
+import DriverAssessment from "./DriverAssessment";
+import SystemHealth from "./SystemHealth";
+import LensCleaningAlerts from "./LensCleaningAlerts";
+import GeoFenceViolations from "./GeoFenceViolations";
+import RiskThresholdSettings from "./RiskThresholdSettings";
 
 function App() {
-  const [vehicles, setVehicles] = useState([
-    { id: 1, lat: 43.6532, lng: -79.3832, status: "OK", incident: false },
-    { id: 2, lat: 43.7, lng: -79.4, status: "OK", incident: false },
-  ]);
-
-  const [alerts, setAlerts] = useState([]);
-
-  // 🔗 Example backend ping (replace with your API later)
-  useEffect(() => {
-    fetch("https://can01.safelinks.protection.outlook.com/?url=http%3A%2F%2F127.0.0.1%3A5000%2Fapi%2Fhello&data=05%7C02%7Cgordon.cooper%40cardinalcouriers.com%7Ca4eb7144be6c4a8f8d2a08ddfb5452e0%7C63d07a085290467f908bd812490d88a3%7C0%7C0%7C638943061756708248%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=IMcl9KQq7LqTH8UfloCefRXmOGE8ydyLLGYBmeNIgDQ%3D&reserved=0")
-      .then((res) => res.json())
-      .then((data) => console.log("Backend says:", data.message))
-      .catch((err) => console.error("API connection error:", err));
-  }, []);
-
-  // 🚨 Simulate incident after 5 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const newAlert = { vehicleId: 1, type: "Collision warning" };
-      setAlerts((prev) => [...prev, newAlert]);
-
-      // Mark vehicle 1 as incident = true
-      setVehicles((prev) =>
-        prev.map((v) =>
-          v.id === newAlert.vehicleId ? { ...v, incident: true, status: "INCIDENT" } : v
-        )
-      );
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <div className="container mt-3">
-      <h1>🚛 SecurePath Dashboard</h1>
-
-      {/* Map */}
-      <FleetMap vehicles={vehicles} />
-
-      {/* Alerts */}
-      <div className="mt-3">
-        <h3>Alerts</h3>
-        <ul>
-          {alerts.map((a, idx) => (
-            <li key={idx}>
-              Vehicle {a.vehicleId}: {a.type}
-            </li>
-          ))}
-        </ul>
+    <div className="dashboard">
+      {/* Dashboard Header */}
+      <div className="dashboard-header">
+        <h1 className="dashboard-title">🚛 SecurePath Safety Dashboard</h1>
+        <p className="dashboard-subtitle">
+          Vehicle backing assistance, automatic braking, and speed restriction monitoring with brake override tracking
+        </p>
       </div>
+
+      {/* Dashboard Metrics */}
+      <DashboardMetrics />
+
+      {/* Fleet Map */}
+      <FleetMap />
+
+      {/* Geo-Fence Map */}
+      <GeoFenceMap />
+
+      {/* Heat Map */}
+      <HeatMap />
+
+      {/* Charts Grid */}
+      <div className="charts-grid">
+        <Charts />
+        <VehicleChart />
+      </div>
+
+      {/* Alerts Panel */}
+      <AlertsPanel />
+
+      {/* Threshold Monitoring */}
+      <ThresholdAlerts />
+
+      {/* Vehicle Alert Report */}
+      <VehicleAlertReport />
+
+      {/* Driver Assessment */}
+      <DriverAssessment />
+
+      {/* System Health Monitoring */}
+      <SystemHealth />
+
+      {/* Lens Cleaning Alerts */}
+      <LensCleaningAlerts />
+
+      {/* Geo-Fence Violations */}
+      <GeoFenceViolations />
+
+      {/* Risk Threshold Settings */}
+      <RiskThresholdSettings />
     </div>
   );
 }

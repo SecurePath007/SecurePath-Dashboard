@@ -1,11 +1,108 @@
 {
-  "devDependencies": {
-    "concurrently": "^9.2.1"
-  },
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
   "dependencies": {
-    "bootstrap": "^5.3.8",
-    "chart.js": "^4.5.0",
-    "leaflet": "^1.9.4",
-    "react-leaflet": "^5.0.0"
-  }
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "proxy": "https://can01.safelinks.protection.outlook.com/?url=http%3A%2F%2F127.0.0.1%3A5000%2F&data=05%7C02%7Cgordon.cooper%40cardinalcouriers.com%7C571d4a6d9b8f4816124308ddfb73bbb5%7C63d07a085290467f908bd812490d88a3%7C0%7C0%7C638943196655150830%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=eGTDp8XCWEy4dRGlhmhfWHxEbV1pCId2IYs%2Bcxk92Nw%3D&reserved=0"
 }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
